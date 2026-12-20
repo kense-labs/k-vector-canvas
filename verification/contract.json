@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 即时二维绘图上下文，维护缩放倍率、裁剪框与累计绘制次数，验证绘制包围盒缩放后与裁剪区相交状态。",
+  "domain": "画布尺寸、缩放倍率(0..4000)与路径包围盒共 24 组即时绘图验证。",
+  "mutant": [
+    "    if ctx.scale_milli <= 0 || ctx.scale_milli > 16000 {",
+    "    if ctx.scale_milli < 0 || ctx.scale_milli > 16000 {"
+  ]
+}
