@@ -1,7 +1,7 @@
 namespace vector_canvas;
 
 import std;
-import .internal.core;
+import .internal.vector_canvas_core;
 
 struct CanvasContext {
     width:       i64 = 100,
@@ -35,7 +35,7 @@ fn draw_path(ctx: CanvasContext&, path_w: i64, path_h: i64) -> DrawResult {
     if path_w < 0 || path_h < 0 {
         return DrawResult { ok: false, rc: 3, .. };
     }
-    let area = core::scaled_overlap(path_w, path_h, ctx.scale_milli, ctx.width, ctx.height);
+    let area = vector_canvas_core::scaled_overlap(path_w, path_h, ctx.scale_milli, ctx.width, ctx.height);
     ctx.draw_count += 1;
     return DrawResult { ok: true, rc: 0, clipped_area: area, draw_count: ctx.draw_count };
 }

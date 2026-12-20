@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_canvas_core;
 
 import std;
 

@@ -1,6 +1,6 @@
 package {
     name = "vector_canvas"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1460 K 即时绘图上下文 (图形与媒体 / 二维绘图)"
