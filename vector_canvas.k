@@ -17,7 +17,7 @@ struct DrawResult {
     draw_count:   i64  = 0,
 }
 
-fn canvas_diagnostic(rc: i64) -> const u8[:] {
+inline fn canvas_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_canvas_dimensions"; }
     if rc == 2 { return "invalid_transform_scale"; }
@@ -25,7 +25,7 @@ fn canvas_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn draw_path(ctx: CanvasContext&, path_w: i64, path_h: i64) -> DrawResult {
+inline fn draw_path(ctx: CanvasContext&, path_w: i64, path_h: i64) -> DrawResult {
     if ctx.width <= 0 || ctx.height <= 0 {
         return DrawResult { ok: false, rc: 1, .. };
     }
